@@ -142,7 +142,7 @@ def test_invalid_security_shape_is_rejected():
 
 
 def test_invalid_server_url_is_rejected():
-    with pytest.raises(ValueError, match="must use HTTP(S)"):
+    with pytest.raises(ValueError, match="when absolute"):
         analyze(document(servers=[{"url": "ftp://api.example.test"}]))
 
 
