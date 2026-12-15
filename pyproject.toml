@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cre-apicontractaudit"
+version = "0.1.0"
+description = "Offline OpenAPI security and authorization contract audit"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+api-contract-audit = "apicontractaudit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
