@@ -74,12 +74,15 @@ def test_operation_security_can_override_global_and_allow_public():
 
 
 def test_absent_global_security_is_reported_per_operation():
-    report = analyze(document(paths={
+    spec = document(paths={
         "/a": {"get": {"responses": {"200": {"description": "OK"}}}},
         "/b": {"post": {"responses": {"201": {"description": "Created"}}}},
-    }, security=None) | {"security": None})
-    # A null security declaration is invalid rather than implicitly public.
+    })
+    del spec["security"]
+    report = analyze(spec)
+    findings = findings_by_rule(report)
     assert report["operation_count"] == 2
+    assert len([item for item in report["findings"] if item["rule_id"] == "ACA-OPERATION-PUBLIC"]) == 2
 
 
 def test_query_parameter_api_keys_are_reported():
